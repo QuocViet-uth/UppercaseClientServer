@@ -23,10 +23,8 @@ class Server
             string input = Encoding.UTF8.GetString(buffer, 0, byteCount);
             Console.WriteLine($"Received: {input}");
 
-            // Convert to uppercase
             string output = input.ToUpper();
 
-            // Send back to client
             byte[] response = Encoding.UTF8.GetBytes(output);
             stream.Write(response, 0, response.Length);
 
